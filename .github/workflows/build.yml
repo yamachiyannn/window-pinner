@@ -22,7 +22,7 @@ jobs:
           dotnet-version: 8.0.x
 
       - name: Restore
-        run: dotnet restore WindowPinner.sln
+        run: dotnet restore src/WindowPinner/WindowPinner.csproj
 
       - name: Publish
         run: >-
