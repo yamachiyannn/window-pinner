@@ -1,0 +1,53 @@
+name: Build WindowPinner
+
+'on':
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Publish Windows x64 single-file EXE
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore WindowPinner.sln
+
+      - name: Publish
+        run: >-
+          dotnet publish src/WindowPinner/WindowPinner.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=none
+          -p:DebugSymbols=false
+          --output ./publish
+
+      - name: Verify executable
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "publish/WindowPinner.exe")) {
+            throw "publish/WindowPinner.exe was not generated."
+          }
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WindowPinner-win-x64
+          path: publish/WindowPinner.exe
+          if-no-files-found: error
+          compression-level: 9
