@@ -1,0 +1,16 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[publish/]
+artifacts/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# OS / editor files
+.DS_Store
+Thumbs.db
